@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La misión de la incógnita | Matemática + emociones</title>
+<style>
+:root{--ink:#202849;--blue:#4764dc;--mint:#d9f8e9;--yellow:#fff0b5;--pink:#ffe0e8;--paper:#f4f6ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#e8edff,#e4fff3);color:var(--ink);min-height:100vh;padding:20px}
+main{max-width:900px;margin:auto}.hero,.panel{background:white;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 35px #26336b18;margin-bottom:18px}
+.hero{background:linear-gradient(120deg,#4059cf,#7954c9);color:white}.eyebrow{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;opacity:.8}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:10px 0}h2{margin-top:0}p{line-height:1.6}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#ffffff25;border:1px solid #ffffff50;border-radius:99px;padding:7px 12px;font-size:.9rem}
+button{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer;background:var(--blue);color:white}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.secondary{background:#edf0ff;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.emotions{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}.emotion{background:#f4f6ff;color:var(--ink);border:2px solid transparent}.emotion.selected{border-color:#4764dc;background:#e2e8ff}
+.levels{display:flex;gap:8px;flex-wrap:wrap}.level{background:#edf0ff;color:var(--ink)}.level.active{background:#202849;color:white}
+.question{background:var(--yellow);border-radius:18px;padding:22px;text-align:center;margin:18px 0}.equation{font-size:clamp(2.4rem,8vw,4rem);font-weight:900;letter-spacing:.04em}.answerrow{display:flex;gap:10px;max-width:400px;margin:14px auto}.answerrow input{min-width:0;flex:1;border:2px solid #d5daf1;border-radius:14px;padding:12px;font-size:1.3rem;text-align:center}
+.feedback{font-weight:700;min-height:28px;margin:12px 0}.good{color:#13774c}.bad{color:#a83b51}.progress{height:12px;background:#edf0ff;border-radius:99px;overflow:hidden}.progress div{height:100%;background:#49bd8a;width:0;transition:width .3s}.small{font-size:.9rem;color:#59627e}.reflect{background:var(--mint);border-radius:16px;padding:18px;margin-top:16px}.hidden{display:none}footer{text-align:center;padding:14px;color:#59627e;font-size:.85rem}
+@media(max-width:500px){body{padding:10px}.answerrow{flex-direction:column}}
+</style>
+</head>
+<body><main>
+<section class="hero"><div class="eyebrow">Juego de aula · Matemática y socioemocionalidad</div><h1>🔎 La misión de la incógnita</h1><p>¡Resuelve ecuaciones, desbloquea niveles y aprende a reconocer cómo te sientes mientras haces matemática!</p><div class="chips"><span class="chip">➗ Ecuaciones de primer grado</span><span class="chip">🤝 Colaboración</span><span class="chip">💚 Perseverancia</span></div></section>
+<section class="panel"><h2>1. ¿Cómo llegas hoy?</h2><p>Antes de empezar, identifica tu emoción. No hay respuestas buenas ni malas.</p><div class="emotions" id="emotions">
+<button class="emotion" data-e="😀 Con energía">😀<br>Con energía</button><button class="emotion" data-e="😌 Tranquilo/a">😌<br>Tranquilo/a</button><button class="emotion" data-e="😕 Con dudas">😕<br>Con dudas</button><button class="emotion" data-e="😟 Nervioso/a">😟<br>Nervioso/a</button><button class="emotion" data-e="😴 Cansado/a">😴<br>Cansado/a</button></div><p class="small" id="emotionNote">Reconocer cómo me siento es el primer paso para aprender.</p></section>
+<section class="panel"><h2>2. Elige tu misión</h2><div class="levels"><button class="level active" data-l="0">🟢 Nivel 1 · Equilibrio</button><button class="level" data-l="1">🔵 Nivel 2 · Desafío</button><button class="level" data-l="2">🟣 Nivel 3 · Experto</button></div><p class="small">Puedes equivocarte, revisar tu estrategia y volver a intentarlo. ¡El error también enseña!</p></section>
+<section class="panel"><h2>3. ¡Resuelve y desbloquea!</h2><div class="progress"><div id="bar"></div></div><p id="score">Misión 1 de 5 · Puntos: 0</p><div class="question"><div class="small" id="story">Encuentra el valor que mantiene la igualdad en equilibrio.</div><div class="equation" id="eq">x + 4 = 10</div><div class="answerrow"><input id="answer" type="number" placeholder="Valor de x" aria-label="Respuesta para x"><button id="check">Comprobar</button></div><div class="feedback" id="feedback" aria-live="polite"></div></div><button id="next" disabled>Siguiente misión →</button><button class="secondary" id="hint">💡 Necesito una pista</button><p id="hintText" class="small"></p>
+<div class="reflect"><h3>💚 Pausa emocional</h3><p id="reflection">¿Qué estrategia estás usando? ¿Cómo te sientes frente al desafío?</p><button class="secondary" id="pause">Hacer una pausa y respirar</button><p id="pauseText" class="small"></p></div></section>
+<section class="panel hidden" id="finish"><h2>🏆 ¡Misión completada!</h2><p id="finalScore"></p><h3>Reflexiona y comparte</h3><ul><li>¿Qué hiciste cuando una ecuación no te resultó?</li><li>¿Cómo ayudaste o te ayudaron tus compañeros?</li><li>¿Qué emoción cambió durante el juego?</li><li>¿Qué aprendiste sobre resolver ecuaciones y sobre ti?</li></ul><p>Recuerda: el objetivo no es competir por ser el más rápido, sino aprender, apoyarse y perseverar.</p><button id="restart">Jugar nuevamente</button></section>
+<footer>Recurso didáctico adaptable · Ecuaciones de primer grado + habilidades socioemocionales</footer>
+</main>
+<script>
+const sets=[
+[{a:1,b:4,c:10},{a:1,b:7,c:15},{a:1,b:3,c:12},{a:1,b:8,c:20},{a:1,b:6,c:18}],
+[{a:2,b:4,c:18},{a:3,b:5,c:26},{a:4,b:7,c:31},{a:5,b:2,c:37},{a:2,b:9,c:25}],
+[{a:3,b:6,c:30},{a:4,b:8,c:44},{a:5,b:7,c:42},{a:6,b:3,c:51},{a:7,b:4,c:60}]
+];
+let level=0,index=0,points=0,emotion='',tries=0,done=false;
+const $=id=>document.getElementById(id);
+function load(){const q=sets[level][index];$('eq').textContent=q.a===1?'x + '+q.b+' = '+q.c:q.a+'x + '+q.b+' = '+q.c;$('story').textContent=['Encuentra el valor que mantiene la igualdad en equilibrio.','Despeja la incógnita usando operaciones inversas.','Piensa paso a paso: primero elimina el término independiente.'][level];$('answer').value='';$('feedback').textContent='';$('hintText').textContent='';$('next').disabled=true;$('score').textContent='Misión '+(index+1)+' de 5 · Puntos: '+points;$('bar').style.width=(index/5*100)+'%';tries=0;done=false;$('answer').focus()}
+document.querySelectorAll('.emotion').forEach(b=>b.onclick=()=>{emotion=b.dataset.e;document.querySelectorAll('.emotion').forEach(x=>x.classList.toggle('selected',x===b));$('emotionNote').textContent='Hoy me siento: '+emotion+'. ¡Gracias por reconocerlo!'});
+document.querySelectorAll('.level').forEach(b=>b.onclick=()=>{level=+b.dataset.l;index=0;points=0;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('active',x===b));$('finish').classList.add('hidden');load()});
+$('check').onclick=()=>{if(done)return;const q=sets[level][index],correct=(q.c-q.b)/q.a,ans=Number($('answer').value);if($('answer').value.trim()===''){ $('feedback').textContent='Escribe un valor para x y comprueba tu estrategia.';return}tries++;if(ans===correct){done=true;points+=tries===1?10:5;$('feedback').textContent='¡Correcto! 🎉 '+(tries===1?'10':'5')+' puntos. ¡Tu perseverancia cuenta!';$('feedback').className='feedback good';$('next').disabled=false;$('bar').style.width=((index+1)/5*100)+'%'}else{$('feedback').textContent='Aún no. Revisa qué operación puedes hacer en ambos lados de la igualdad. ¡Puedes intentarlo!';$('feedback').className='feedback bad'}};
+$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
+$('hint').onclick=()=>{const q=sets[level][index];$('hintText').textContent='Pista: resta '+q.b+' a ambos lados. Después divide el resultado por '+q.a+'. ¡La igualdad debe mantenerse equilibrada!'};
+$('next').onclick=()=>{index++;if(index<5)load();else{$('finish').classList.remove('hidden');$('finalScore').textContent='Obtuviste '+points+' puntos. Tu emoción al comenzar fue: '+(emotion||'no registrada')+'. ¡Cada intento fue parte del aprendizaje!';$('bar').style.width='100%'}};
+$('pause').onclick=()=>{$('pauseText').textContent='Inhala lentamente contando hasta 4, mantén 2 segundos y exhala contando hasta 6. Repite dos veces. Cuando estés listo/a, vuelve al desafío.'};
+$('restart').onclick=()=>{index=0;points=0;$('finish').classList.add('hidden');load()};
+load();
+</script></body></html>
